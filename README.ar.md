@@ -7,7 +7,7 @@
 <p align="center">إذاعة القرآن ومواقيت الصلاة والأذكار في نوتش الماك.</p>
 <p align="center"><a href="README.md">English</a> · <b>العربية</b></p>
 
-<p align="center"><img src="docs/images/radio-ar.png" width="614" alt="إذاعة القارئ مشاري العفاسي مع مؤقت إيقاف 30 دقيقة"></p>
+<p align="center"><img src="docs/images/notch-radio.jpg" width="900" alt="النوتش مفتوحًا على إذاعة القارئ خالد الجليل"></p>
 
 تطبيق مجاني ومفتوح المصدر لأجهزة الماك، مبني على [Boring Notch](https://github.com/TheBoredTeam/boring.notch)، ويضيف إليه ما يهم المستخدم المسلم مع واجهة عربية كاملة.
 
@@ -21,6 +21,7 @@
 - **سبع لغات:** العربية والإنجليزية والفرنسية والإسبانية والألمانية والتركية والصينية المبسّطة.
 
 <p align="center">
+  <img src="docs/images/notch-prayer.jpg" width="900" alt="مواقيت الصلاة داخل النوتش مع العدّ التنازلي لصلاة المغرب"><br><br>
   <img src="docs/images/reciters-ar.png" width="614" alt="اختيار القارئ"><br><br>
   <img src="docs/images/adhkar-ar.png" width="614" alt="أذكار الصباح مع العدّاد"><br><br>
   <img src="docs/images/tasbih-ar.png" width="614" alt="عدّاد التسبيح">

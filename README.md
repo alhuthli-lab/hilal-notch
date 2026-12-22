@@ -5,7 +5,7 @@
 <p align="center">Quran radio, prayer times and adhkar in your Mac’s notch.</p>
 <p align="center"><b>English</b> · <a href="README.ar.md">العربية</a></p>
 
-<p align="center"><img src="docs/images/radio-en.png" width="614" alt="Quran radio playing Mishary Alafasy with a 30 minute sleep timer"></p>
+<p align="center"><img src="docs/images/notch-radio.jpg" width="900" alt="The open notch playing a reciter station, with the Arabic interface"></p>
 
 Hilal Notch is a free, open-source app for macOS. It is based on [Boring Notch](https://github.com/TheBoredTeam/boring.notch) and adds features for Muslim users, with a full Arabic interface.
 
@@ -19,6 +19,7 @@ Hilal Notch is a free, open-source app for macOS. It is based on [Boring Notch](
 - **Seven languages:** Arabic, English, French, Spanish, German, Turkish and Simplified Chinese.
 
 <p align="center">
+  <img src="docs/images/notch-prayer.jpg" width="900" alt="Prayer times in the open notch, with a countdown to Maghrib"><br><br>
   <img src="docs/images/reciters-en.png" width="614" alt="Choosing a reciter"><br><br>
   <img src="docs/images/adhkar-en.png" width="614" alt="Morning adhkar with a counter"><br><br>
   <img src="docs/images/tasbih-en.png" width="614" alt="Tasbih counter">
