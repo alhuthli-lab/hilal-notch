@@ -16,15 +16,19 @@ struct TabModel: Identifiable {
 
 let tabs = [
     TabModel(label: "Home", icon: "house.fill", view: .home),
-    TabModel(label: "Shelf", icon: "tray.fill", view: .shelf)
+    TabModel(label: "Shelf", icon: "tray.fill", view: .shelf),
+    TabModel(label: "Quran Radio", icon: "radio.fill", view: .quranRadio),
+    TabModel(label: "Prayer Times", icon: "moon.stars.fill", view: .prayerTimes),
+    TabModel(label: "Adhkar", icon: "hands.sparkles.fill", view: .adhkar)
 ]
 
 struct TabSelectionView: View {
     @ObservedObject var coordinator = BoringViewCoordinator.shared
+    var showShelf: Bool = true
     @Namespace var animation
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(tabs) { tab in
+            ForEach(tabs.filter { showShelf || $0.view != .shelf }) { tab in
                     TabButton(label: tab.label, icon: tab.icon, selected: coordinator.currentView == tab.view) {
                         withAnimation(.smooth) {
                             coordinator.currentView = tab.view

@@ -8,6 +8,7 @@
 import AppKit
 import Combine
 import Foundation
+import os
 
 final class NowPlayingController: ObservableObject, MediaControllerProtocol {
     func updatePlaybackInfo() async {
@@ -66,6 +67,18 @@ final class NowPlayingController: ObservableObject, MediaControllerProtocol {
     private let MRMediaRemoteSetRepeatModeFunction: @convention(c) (Int) -> Void
 
     private var process: Process?
+
+    /// Helpers still running, so that quitting can stop them without waiting for `deinit`.
+    private static let runningHelpers = OSAllocatedUnfairLock<[Process]>(uncheckedState: [])
+
+    static func terminateHelpers() {
+        let helpers = runningHelpers.withLockUnchecked { list in
+            defer { list.removeAll() }
+            return list
+        }
+        for helper in helpers where helper.isRunning { helper.terminate() }
+    }
+
     private var pipeHandler: JSONLinesPipeHandler?
     private var streamTask: Task<Void, Never>?
 
@@ -100,22 +113,11 @@ final class NowPlayingController: ObservableObject, MediaControllerProtocol {
     }
 
     deinit {
-        streamTask?.cancel()
-        
-        if let pipeHandler = self.pipeHandler {
-            Task { await pipeHandler.close()
-            }
+        // Ending the helper closes its pipe, which ends the stream task.
+        if let process {
+            Self.runningHelpers.withLockUnchecked { $0.removeAll { $0 === process } }
+            if process.isRunning { process.terminate() }
         }
-        
-        if let process = self.process {
-            if process.isRunning {
-                process.terminate()
-                process.waitUntilExit()
-            }
-        }
-
-        self.process = nil
-        self.pipeHandler = nil
     }
 
     // MARK: - Protocol Implementation
@@ -208,20 +210,15 @@ final class NowPlayingController: ObservableObject, MediaControllerProtocol {
 
         do {
             try process.run()
+            Self.runningHelpers.withLockUnchecked { $0.append(process) }
+            // Must not hold self: the stream lasts as long as the helper, which only deinit stops.
             streamTask = Task { [weak self] in
-                await self?.processJSONStream()
+                await pipeHandler.readJSONLines(as: NowPlayingUpdate.self) { [weak self] update in
+                    await self?.handleAdapterUpdate(update)
+                }
             }
         } catch {
             assertionFailure("Failed to launch mediaremote-adapter.pl: \(error)")
-        }
-    }
-
-    // MARK: - Async Stream Processing
-    private func processJSONStream() async {
-        guard let pipeHandler = self.pipeHandler else { return }
-        
-        await pipeHandler.readJSONLines(as: NowPlayingUpdate.self) { [weak self] update in
-            await self?.handleAdapterUpdate(update)
         }
     }
 

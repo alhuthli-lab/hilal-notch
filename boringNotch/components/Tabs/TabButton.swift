@@ -16,10 +16,12 @@ struct TabButton: View {
     var body: some View {
         Button(action: onClick) {
             Image(systemName: icon)
-                .padding(.horizontal, 15)
+                .padding(.horizontal, 9)
                 .contentShape(Capsule())
         }
         .buttonStyle(PlainButtonStyle())
+        .accessibilityLabel(Text(LocalizedStringKey(label)))
+        .help(Text(LocalizedStringKey(label)))
     }
 }
 

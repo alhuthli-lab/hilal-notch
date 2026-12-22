@@ -349,6 +349,12 @@ struct ContentView: View {
                         NotchHomeView(albumArtNamespace: albumArtNamespace)
                     case .shelf:
                         ShelfView()
+                    case .quranRadio:
+                        QuranRadioView()
+                    case .prayerTimes:
+                        PrayerTimesView()
+                    case .adhkar:
+                        AdhkarView()
                     }
                 }
                 .transition(

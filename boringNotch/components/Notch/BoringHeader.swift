@@ -16,11 +16,10 @@ struct BoringHeader: View {
     var body: some View {
         HStack(spacing: 0) {
             HStack {
-                if (!tvm.isEmpty || coordinator.alwaysShowTabs) && Defaults[.boringShelf] {
-                    TabSelectionView()
-                } else if vm.notchState == .open {
-                    EmptyView()
-                }
+                // Tabs stay visible so the Quran radio is always reachable; only the shelf is optional.
+                TabSelectionView(
+                    showShelf: (!tvm.isEmpty || coordinator.alwaysShowTabs) && Defaults[.boringShelf]
+                )
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .opacity(vm.notchState == .closed ? 0 : 1)
