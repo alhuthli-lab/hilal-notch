@@ -25,9 +25,20 @@ struct ClipboardItem: Identifiable {
     /// The start of the text, on one line.
     let title: String
 
-    var isLink: Bool {
-        guard case .text = content, !title.contains(" ") else { return false }
-        return title.hasPrefix("https://") || title.hasPrefix("http://")
+    /// The same text with its colours and fonts, as the source app provided it.
+    var formatted: [NSPasteboard.PasteboardType: Data] = [:]
+
+    enum Kind { case text, link, email, number, image }
+
+    var kind: Kind {
+        guard case .text = content else { return .image }
+        if !title.contains(" ") {
+            if title.hasPrefix("https://") || title.hasPrefix("http://") { return .link }
+            if title.wholeMatch(of: #/[^@\s]+@[^@\s]+\.[^@\s.]+/#) != nil { return .email }
+        }
+        let isNumber = title.contains(where: \.isNumber)
+            && title.allSatisfy { $0.isNumber || $0.isCurrencySymbol || " +-().,/:%٫٬".contains($0) }
+        return isNumber ? .number : .text
     }
 }
 
@@ -123,7 +134,9 @@ final class ClipboardHistoryManager: ObservableObject {
     func copy(_ item: ClipboardItem) {
         pasteboard.clearContents()
         switch item.content {
-        case .text(let text): pasteboard.setString(text, forType: .string)
+        case .text(let text):
+            pasteboard.setString(text, forType: .string)
+            for (type, data) in item.formatted { pasteboard.setData(data, forType: type) }
         case .image(let png):
             pasteboard.setData(png, forType: .png)
             // Some apps only accept TIFF.
@@ -151,7 +164,11 @@ final class ClipboardHistoryManager: ObservableObject {
         if let text = pasteboard.string(forType: .string), !text.allSatisfy(\.isWhitespace) {
             guard text.utf8.count <= Self.maximumTextBytes else { return }
             let title = text.prefix(400).split(whereSeparator: \.isWhitespace).joined(separator: " ")
-            insert(ClipboardItem(content: .text(text), preview: nil, title: title))
+            var item = ClipboardItem(content: .text(text), preview: nil, title: title)
+            for type in [NSPasteboard.PasteboardType.rtf, .html] where types.contains(type) {
+                if let data = pasteboard.data(forType: type), data.count <= Self.maximumTextBytes { item.formatted[type] = data }
+            }
+            insert(item)
             return
         }
         guard let type = [NSPasteboard.PasteboardType.png, .tiff].first(where: types.contains),

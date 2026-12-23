@@ -121,7 +121,7 @@ private struct ClipboardCard: View {
             content
                 .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44, alignment: .leading)
                 .padding(.horizontal, 10)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color(nsColor: .secondarySystemFill)))
+                .background(RoundedRectangle(cornerRadius: 10).fill(style.color.opacity(copied ? 0.7 : hovering ? 0.42 : 0.28)))
                 .contentShape(RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)
@@ -142,31 +142,42 @@ private struct ClipboardCard: View {
         .accessibilityLabel(item.title.isEmpty ? Text("Image") : Text(verbatim: item.title))
     }
 
+    private var style: (color: Color, icon: String) {
+        switch item.kind {
+        case .text: (.blue, "text.alignleft")
+        case .link: (.green, "link")
+        case .email: (.pink, "envelope.fill")
+        case .number: (.orange, "number")
+        case .image: (.purple, "photo.fill")
+        }
+    }
+
     @ViewBuilder private var content: some View {
         if copied {
             Label("Copied", systemImage: "checkmark")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-        } else if case .image = item.content {
+        } else {
             HStack(spacing: 8) {
+                Image(systemName: style.icon)
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 24, height: 24)
+                    .background(RoundedRectangle(cornerRadius: 7).fill(style.color.gradient))
                 if let preview = item.preview {
                     Image(nsImage: preview)
                         .resizable()
-                        .scaledToFit()
-                        .frame(maxWidth: 80, maxHeight: 36)
+                        .aspectRatio(contentMode: .fit)
                         .clipShape(RoundedRectangle(cornerRadius: 4))
+                        .frame(height: 36)
+                } else {
+                    Text(verbatim: item.title)
+                        .font(.caption)
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
                 }
-                Text("Image").font(.caption).foregroundStyle(.gray)
-            }
-        } else {
-            HStack(spacing: 6) {
-                if item.isLink { Image(systemName: "link").font(.caption).foregroundStyle(.gray) }
-                Text(verbatim: item.title)
-                    .font(.caption)
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
             }
         }
     }
