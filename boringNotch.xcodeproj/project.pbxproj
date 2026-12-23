@@ -11,9 +11,14 @@
 		9AC0DE012F00000000000015 /* PrayerTimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000014 /* PrayerTimesView.swift */; };
 		9AC0DE012F00000000000AB6 /* Adhkar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AB5 /* Adhkar.swift */; };
 		9AC0DE012F00000000000AB4 /* AdhkarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AB3 /* AdhkarManager.swift */; };
+		9AC0DE012F00000000000AC2 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AC1 /* UpdateChecker.swift */; };
 		9AC0DE012F00000000000AB2 /* AdhkarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AB1 /* AdhkarView.swift */; };
 		9AC0DE012F00000000000013 /* PrayerTimesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000012 /* PrayerTimesManager.swift */; };
 		9AC0DE012F00000000000011 /* PrayerSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000010 /* PrayerSchedule.swift */; };
+		9AC0DE012F00000000000AD8 /* cities.tsv in Resources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AD7 /* cities.tsv */; };
+		9AC0DE012F00000000000AD6 /* PrayerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AD5 /* PrayerSettings.swift */; };
+		9AC0DE012F00000000000AD4 /* CityDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AD3 /* CityDatabase.swift */; };
+		9AC0DE012F00000000000AD2 /* PrayerMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AD1 /* PrayerMethod.swift */; };
 		9AC0DE012F00000000000004 /* QuranRadioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000003 /* QuranRadioView.swift */; };
 		9AC0DE012F00000000000002 /* QuranRadioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000001 /* QuranRadioManager.swift */; };
 		1100290C2E847E2800035A57 /* NSItemProvider+LoadHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1100290B2E847E2800035A57 /* NSItemProvider+LoadHelpers.swift */; };
@@ -194,9 +199,14 @@
 		9AC0DE012F00000000000014 /* PrayerTimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesView.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000AB5 /* Adhkar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Adhkar.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000AB3 /* AdhkarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarManager.swift; sourceTree = "<group>"; };
+		9AC0DE012F00000000000AC1 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000AB1 /* AdhkarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarView.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000012 /* PrayerTimesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesManager.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000010 /* PrayerSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerSchedule.swift; sourceTree = "<group>"; };
+		9AC0DE012F00000000000AD7 /* cities.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = cities.tsv; sourceTree = "<group>"; };
+		9AC0DE012F00000000000AD5 /* PrayerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PrayerSettings.swift; path = ../Settings/PrayerSettings.swift; sourceTree = "<group>"; };
+		9AC0DE012F00000000000AD3 /* CityDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityDatabase.swift; sourceTree = "<group>"; };
+		9AC0DE012F00000000000AD1 /* PrayerMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerMethod.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000003 /* QuranRadioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranRadioView.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000001 /* QuranRadioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranRadioManager.swift; sourceTree = "<group>"; };
 		1100290B2E847E2800035A57 /* NSItemProvider+LoadHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSItemProvider+LoadHelpers.swift"; sourceTree = "<group>"; };
@@ -540,6 +550,7 @@
 				9AC0DE012F00000000000001 /* QuranRadioManager.swift */,
 				9AC0DE012F00000000000012 /* PrayerTimesManager.swift */,
 				9AC0DE012F00000000000AB3 /* AdhkarManager.swift */,
+				9AC0DE012F00000000000AC1 /* UpdateChecker.swift */,
 				149E0B962C737D00006418B1 /* WebcamManager.swift */,
 				14C08BB52C8DE42D000F8AA0 /* CalendarManager.swift */,
 				B1F0A0012E60000100000001 /* BrightnessManager.swift */,
@@ -662,6 +673,9 @@
 				14D570CA2C5F4B2C0011E668 /* BatteryStatusViewModel.swift */,
 				1153BD902D986DB300979FB0 /* PlaybackState.swift */,
 				9AC0DE012F00000000000010 /* PrayerSchedule.swift */,
+				9AC0DE012F00000000000AD7 /* cities.tsv */,
+				9AC0DE012F00000000000AD3 /* CityDatabase.swift */,
+				9AC0DE012F00000000000AD1 /* PrayerMethod.swift */,
 				9AC0DE012F00000000000AB5 /* Adhkar.swift */,
 			);
 			path = models;
@@ -679,6 +693,7 @@
 			isa = PBXGroup;
 			children = (
 				9AC0DE012F00000000000014 /* PrayerTimesView.swift */,
+				9AC0DE012F00000000000AD5 /* PrayerSettings.swift */,
 			);
 			path = PrayerTimes;
 			sourceTree = "<group>";
@@ -949,6 +964,7 @@
 				112B0EB92E30DD0F00562D6C /* mediaremote-adapter.pl in Resources */,
 				B17266E12C6532560031BA0D /* Localizable.xcstrings in Resources */,
 				9AC0DE012F00000000000A01 /* InfoPlist.xcstrings in Resources */,
+				9AC0DE012F00000000000AD8 /* cities.tsv in Resources */,
 				14A7E5972C65FD31008C1BE9 /* boring.m4a in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1070,9 +1086,13 @@
 				9AC0DE012F00000000000015 /* PrayerTimesView.swift in Sources */,
 				9AC0DE012F00000000000AB6 /* Adhkar.swift in Sources */,
 				9AC0DE012F00000000000AB4 /* AdhkarManager.swift in Sources */,
+				9AC0DE012F00000000000AC2 /* UpdateChecker.swift in Sources */,
 				9AC0DE012F00000000000AB2 /* AdhkarView.swift in Sources */,
 				9AC0DE012F00000000000013 /* PrayerTimesManager.swift in Sources */,
 				9AC0DE012F00000000000011 /* PrayerSchedule.swift in Sources */,
+				9AC0DE012F00000000000AD6 /* PrayerSettings.swift in Sources */,
+				9AC0DE012F00000000000AD4 /* CityDatabase.swift in Sources */,
+				9AC0DE012F00000000000AD2 /* PrayerMethod.swift in Sources */,
 				9AC0DE012F00000000000004 /* QuranRadioView.swift in Sources */,
 				9AC0DE012F00000000000002 /* QuranRadioManager.swift in Sources */,
 				112FB7352CCF16F70015238C /* NotchSpaceManager.swift in Sources */,
@@ -1112,14 +1132,14 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = BoringNotchXPCHelper;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hilalnotch.app.XPCHelper;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1137,14 +1157,14 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = BoringNotchXPCHelper;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hilalnotch.app.XPCHelper;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1291,7 +1311,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1319,7 +1339,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hilalnotch.app;
 				PRODUCT_NAME = "Hilal Notch";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1346,7 +1366,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1373,7 +1393,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hilalnotch.app;
 				PRODUCT_NAME = "Hilal Notch";
 				PROVISIONING_PROFILE_SPECIFIER = "";

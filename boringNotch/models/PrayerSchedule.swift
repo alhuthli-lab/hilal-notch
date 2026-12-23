@@ -10,30 +10,42 @@ import Foundation
 
 struct PrayerCity: Identifiable, Hashable {
     let id: String
-    private let nameResource: LocalizedStringResource
+    let name: String
     let latitude: Double
     let longitude: Double
     let timeZoneID: String
-    let method: CalculationMethod
+    var method: PrayerMethod
+    var hanafiAsr = false
 
-    var name: String { String(localized: nameResource) }
     var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }
 
     static func == (lhs: PrayerCity, rhs: PrayerCity) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
-    init(
+    private init(
         _ id: String, _ name: LocalizedStringResource, _ latitude: Double, _ longitude: Double,
-        _ timeZoneID: String, _ method: CalculationMethod
+        _ timeZoneID: String, _ method: PrayerMethod
     ) {
         self.id = id
-        self.nameResource = name
+        self.name = String(localized: name)
         self.latitude = latitude
         self.longitude = longitude
         self.timeZoneID = timeZoneID
         self.method = method
     }
 
+    /// A city from the full list.
+    init(_ entry: CityEntry) {
+        id = entry.id
+        name = entry.name
+        latitude = entry.latitude
+        longitude = entry.longitude
+        timeZoneID = entry.timeZoneID
+        method = .usual(in: entry.country)
+        hanafiAsr = PrayerMethod.usesHanafiAsr(in: entry.country)
+    }
+
+    /// The short list offered in the notch.
     static let all: [PrayerCity] = [
         .init("makkah", "Makkah", 21.4225, 39.8262, "Asia/Riyadh", .ummAlQura),
         .init("madinah", "Madinah", 24.4686, 39.6142, "Asia/Riyadh", .ummAlQura),
@@ -55,18 +67,23 @@ struct PrayerCity: Identifiable, Hashable {
         .init("kuwait", "Kuwait", 29.3759, 47.9774, "Asia/Kuwait", .kuwait),
         .init("doha", "Doha", 25.2854, 51.5310, "Asia/Qatar", .qatar),
         .init("istanbul", "Istanbul", 41.0082, 28.9784, "Europe/Istanbul", .turkey),
-        .init("london", "London", 51.5074, -0.1278, "Europe/London", .moonsightingCommittee),
-        .init("newyork", "New York", 40.7128, -74.0060, "America/New_York", .moonsightingCommittee),
+        .init("london", "London", 51.5074, -0.1278, "Europe/London", .moonsighting),
+        .init("newyork", "New York", 40.7128, -74.0060, "America/New_York", .moonsighting),
         .init("kualalumpur", "Kuala Lumpur", 3.1390, 101.6869, "Asia/Kuala_Lumpur", .singapore),
     ]
 
-    /// First listed city in the Mac's time zone, otherwise Makkah.
+    /// A listed city in the Mac's time zone, otherwise the largest city there, otherwise Makkah.
     static var suggested: PrayerCity {
-        all.first { $0.timeZoneID == TimeZone.current.identifier } ?? all[0]
+        let zone = TimeZone.current.identifier
+        return all.first { $0.timeZoneID == zone }
+            ?? CityDatabase.firstEntry(where: { $0.timeZoneID == zone }).map(PrayerCity.init)
+            ?? all[0]
     }
 
     static func with(id: String) -> PrayerCity {
-        all.first { $0.id == id } ?? suggested
+        if let listed = all.first(where: { $0.id == id }) { return listed }
+        guard !id.isEmpty, let entry = CityDatabase.entry(id: id) else { return suggested }
+        return PrayerCity(entry)
     }
 }
 
@@ -98,7 +115,8 @@ enum PrayerSchedule {
         gregorian.timeZone = city.timeZone
         let components = gregorian.dateComponents([.year, .month, .day], from: date)
 
-        var parameters = city.method.params
+        var parameters = city.method.parameters
+        parameters.madhab = city.hanafiAsr ? .hanafi : .shafi
         if city.method == .ummAlQura, isRamadan(date, timeZone: city.timeZone) {
             // Umm al-Qura delays Isha to two hours after Maghrib in Ramadan.
             parameters.adjustments.isha = 30
@@ -136,6 +154,15 @@ enum PrayerSchedule {
     /// The language the app is shown in, always with Western digits so the countdown matches.
     static var displayLocale: Locale {
         Locale(identifier: (Bundle.main.preferredLocalizations.first ?? "en") + "@numbers=latn")
+    }
+
+    static func timeText(_ date: Date, in city: PrayerCity) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = displayLocale
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.timeZone = city.timeZone
+        formatter.setLocalizedDateFormatFromTemplate("jmm")
+        return formatter.string(from: date)
     }
 
     static func hijriDate(_ date: Date, timeZone: TimeZone) -> String {

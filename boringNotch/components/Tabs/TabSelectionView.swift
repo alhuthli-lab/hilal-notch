@@ -19,7 +19,7 @@ let tabs = [
     TabModel(label: "Shelf", icon: "tray.fill", view: .shelf),
     TabModel(label: "Quran Radio", icon: "radio.fill", view: .quranRadio),
     TabModel(label: "Prayer Times", icon: "moon.stars.fill", view: .prayerTimes),
-    TabModel(label: "Adhkar", icon: "hands.sparkles.fill", view: .adhkar)
+    TabModel(label: "Adhkar", icon: "book.closed.fill", view: .adhkar)
 ]
 
 struct TabSelectionView: View {

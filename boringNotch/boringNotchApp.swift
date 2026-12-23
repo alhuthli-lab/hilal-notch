@@ -14,6 +14,7 @@ import SwiftUI
 
 @main
 struct DynamicNotchApp: App {
+    @ObservedObject private var updateChecker = UpdateChecker.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @Default(.menubarIcon) var showMenuBarIcon
     @Environment(\.openWindow) var openWindow
@@ -31,6 +32,10 @@ struct DynamicNotchApp: App {
 
     var body: some Scene {
         MenuBarExtra("Hilal Notch", systemImage: "moon.stars", isInserted: $showMenuBarIcon) {
+            if let version = updateChecker.availableVersion {
+                Button("Version \(version) is available") { updateChecker.openDownloadPage() }
+                Divider()
+            }
             Button("Settings") {
                 DispatchQueue.main.async {
                     SettingsWindowController.shared.showWindow()
@@ -282,6 +287,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         PrayerTimesManager.shared.start()
+        UpdateChecker.shared.start()
 
         NotificationCenter.default.addObserver(
             self,

@@ -15,7 +15,7 @@ import SwiftUI
 import SwiftUIIntrospect
 
 struct SettingsView: View {
-    @State private var selectedTab = "General"
+    @ObservedObject private var navigation = SettingsNavigation.shared
     @State private var accentColorUpdateTrigger = UUID()
 
     let updaterController: SPUStandardUpdaterController?
@@ -26,9 +26,12 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationSplitView {
-            List(selection: $selectedTab) {
+            List(selection: $navigation.tab) {
                 NavigationLink(value: "General") {
                     Label("General", systemImage: "gear")
+                }
+                NavigationLink(value: "PrayerTimes") {
+                    Label("Prayer Times", systemImage: "moon.stars")
                 }
                 NavigationLink(value: "Appearance") {
                     Label("Appearance", systemImage: "eye")
@@ -70,9 +73,11 @@ struct SettingsView: View {
             .navigationSplitViewColumnWidth(200)
         } detail: {
             Group {
-                switch selectedTab {
+                switch navigation.tab {
                 case "General":
                     GeneralSettings()
+                case "PrayerTimes":
+                    PrayerSettings()
                 case "Appearance":
                     Appearance()
                 case "Media":
@@ -887,6 +892,7 @@ struct LanguageSettings: View {
 
 struct About: View {
     @State private var showBuildNumber: Bool = false
+    @ObservedObject private var updateChecker = UpdateChecker.shared
     let updaterController: SPUStandardUpdaterController
     @Environment(\.openWindow) var openWindow
     var body: some View {
@@ -916,6 +922,33 @@ struct About: View {
                     }
                 } header: {
                     Text("Version info")
+                }
+
+                Section {
+                    Defaults.Toggle(key: .checkForNewVersions) {
+                        Text("Check for new versions daily")
+                    }
+                    HStack {
+                        if let version = updateChecker.availableVersion {
+                            Text("Version \(version) is available")
+                            Spacer()
+                            Button("Download") { updateChecker.openDownloadPage() }
+                        } else {
+                            switch updateChecker.status {
+                            case .idle: Text("Not checked yet").foregroundStyle(.secondary)
+                            case .checking: Text("Checking…").foregroundStyle(.secondary)
+                            case .upToDate: Text("You have the latest version").foregroundStyle(.secondary)
+                            case .failed: Text("Could not check. Try again later.").foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button("Check now") { Task { await updateChecker.check() } }
+                                .disabled(updateChecker.status == .checking)
+                        }
+                    }
+                } header: {
+                    Text("Updates")
+                } footer: {
+                    Text("Asks GitHub for the latest version number. Nothing is installed automatically.")
                 }
 
                 HStack(spacing: 30) {
@@ -950,6 +983,11 @@ struct About: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 10)
                 Text("Reciter radios provided by mp3quran.net")
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 5)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 10)
+                Text("City data from GeoNames (CC BY 4.0) and Wikidata")
                     .foregroundStyle(.secondary)
                     .padding(.top, 5)
                     .padding(.bottom, 7)

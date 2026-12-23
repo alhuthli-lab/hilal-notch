@@ -456,3 +456,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+City data (boringNotch/models/cities.tsv)
+City names, coordinates, time zones and populations from GeoNames — https://www.geonames.org
+Licensed under Creative Commons Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+Changes: filtered, reformatted, some names corrected, and merged with translated names from Wikidata (CC0).

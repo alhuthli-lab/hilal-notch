@@ -13,7 +13,7 @@ Hilal Notch is a free, open-source app for macOS. It is based on [Boring Notch](
 
 - **Quran radio:** live radio from Cairo and Saudi Arabia, and 28 continuous reciter stations.
 - **Sleep timer:** stops the radio after 15, 30, 60 or 90 minutes.
-- **Prayer times:** 23 cities, a countdown to the next prayer and optional alerts. Times are calculated on your Mac, so they work offline.
+- **Prayer times:** more than 31,000 cities in a searchable list, a choice of calculation method and Asr time, a countdown to the next prayer and optional alerts. Times are calculated on your Mac, so they work offline.
 - **Adhkar:** morning, evening and after prayer, with a counter and the source of each dhikr.
 - **Tasbih:** a free counter with six phrases that remembers your count.
 - **Seven languages:** Arabic, English, French, Spanish, German, Turkish and Simplified Chinese.
@@ -35,7 +35,7 @@ You need macOS 14 Sonoma or later, on a Mac with Apple silicon or Intel.
 2. Move **Hilal Notch** to your Applications folder and open it.
 3. The app is not notarized by Apple, so macOS blocks it the first time. If you trust this download, open **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
 
-There are no automatic updates. New versions are posted in Releases.
+Nothing is updated automatically. Once a day the app asks GitHub for the latest version number and tells you if there is a newer one; you can turn this off in Settings → About.
 
 ## Build from source
 
@@ -45,13 +45,13 @@ There are no automatic updates. New versions are posted in Releases.
 
 ## About the religious content
 
-- **Prayer times** use the calculation method common in each city and can differ from your local mosque by a few minutes. Follow your mosque or local authority when they differ.
+- **Prayer times** use the calculation method common in each country, which you can change in Settings → Prayer Times, and can differ from your local mosque by a few minutes. Follow your mosque or local authority when they differ.
 - **Quran text** is the Tanzil “simple” text. **Adhkar** come from the hadith collections named under each one.
 - Found a mistake in a text or a source? Please open an issue. These reports come first.
 
 ## Privacy
 
-The app has no accounts, ads or analytics, and does not ask for your location: you choose your city from a list. It uses the internet to play the radio, and for some music features such as cover art and optional lyrics.
+The app has no accounts, ads or analytics, and does not ask for your location: you choose your city from a list. It uses the internet to play the radio, to check GitHub for a new version once a day (optional), and for some music features such as cover art and optional lyrics.
 
 ## Credits
 
@@ -60,6 +60,7 @@ Hilal Notch is developed by **Abdulkhaliq Alhuthli**, with thanks to:
 - [Boring Notch](https://github.com/TheBoredTeam/boring.notch) by TheBoredTeam and its contributors, the app this one is built on.
 - [Adhan Swift](https://github.com/batoulapps/adhan-swift) by Batoul Apps, for prayer time calculation.
 - [mp3quran.net](https://mp3quran.net), for the reciter stations.
+- [GeoNames](https://www.geonames.org) for city locations, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and [Wikidata](https://www.wikidata.org) for translated city names. The list was filtered and merged for this app.
 - [Tanzil](https://tanzil.net), for the Quran text.
 - Other components are listed in [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
 

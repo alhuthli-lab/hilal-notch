@@ -12,6 +12,7 @@ struct BoringHeader: View {
     @EnvironmentObject var vm: BoringViewModel
     @ObservedObject var batteryModel = BatteryStatusViewModel.shared
     @ObservedObject var coordinator = BoringViewCoordinator.shared
+    @ObservedObject private var updateChecker = UpdateChecker.shared
     @StateObject var tvm = ShelfStateViewModel.shared
     var body: some View {
         HStack(spacing: 0) {
@@ -72,6 +73,11 @@ struct BoringHeader: View {
                                             .foregroundColor(.white)
                                             .padding()
                                             .imageScale(.medium)
+                                    }
+                                    .overlay(alignment: .topTrailing) {
+                                        if updateChecker.availableVersion != nil {
+                                            Circle().fill(.orange).frame(width: 7, height: 7).padding(4)
+                                        }
                                     }
                             }
                             .buttonStyle(PlainButtonStyle())
