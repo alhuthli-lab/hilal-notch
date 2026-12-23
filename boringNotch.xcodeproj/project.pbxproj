@@ -11,6 +11,8 @@
 		9AC0DE012F00000000000015 /* PrayerTimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000014 /* PrayerTimesView.swift */; };
 		9AC0DE012F00000000000AB6 /* Adhkar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AB5 /* Adhkar.swift */; };
 		9AC0DE012F00000000000AB4 /* AdhkarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AB3 /* AdhkarManager.swift */; };
+		9AC0DE012F00000000000AE4 /* ClipboardHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AE3 /* ClipboardHistoryView.swift */; };
+		9AC0DE012F00000000000AE2 /* ClipboardHistoryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AE1 /* ClipboardHistoryManager.swift */; };
 		9AC0DE012F00000000000AC2 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AC1 /* UpdateChecker.swift */; };
 		9AC0DE012F00000000000AB2 /* AdhkarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000AB1 /* AdhkarView.swift */; };
 		9AC0DE012F00000000000013 /* PrayerTimesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC0DE012F00000000000012 /* PrayerTimesManager.swift */; };
@@ -199,6 +201,8 @@
 		9AC0DE012F00000000000014 /* PrayerTimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesView.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000AB5 /* Adhkar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Adhkar.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000AB3 /* AdhkarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarManager.swift; sourceTree = "<group>"; };
+		9AC0DE012F00000000000AE3 /* ClipboardHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ClipboardHistoryView.swift; path = ../Clipboard/ClipboardHistoryView.swift; sourceTree = "<group>"; };
+		9AC0DE012F00000000000AE1 /* ClipboardHistoryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardHistoryManager.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000AC1 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000AB1 /* AdhkarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarView.swift; sourceTree = "<group>"; };
 		9AC0DE012F00000000000012 /* PrayerTimesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesManager.swift; sourceTree = "<group>"; };
@@ -550,6 +554,7 @@
 				9AC0DE012F00000000000001 /* QuranRadioManager.swift */,
 				9AC0DE012F00000000000012 /* PrayerTimesManager.swift */,
 				9AC0DE012F00000000000AB3 /* AdhkarManager.swift */,
+				9AC0DE012F00000000000AE1 /* ClipboardHistoryManager.swift */,
 				9AC0DE012F00000000000AC1 /* UpdateChecker.swift */,
 				149E0B962C737D00006418B1 /* WebcamManager.swift */,
 				14C08BB52C8DE42D000F8AA0 /* CalendarManager.swift */,
@@ -685,6 +690,7 @@
 			isa = PBXGroup;
 			children = (
 				9AC0DE012F00000000000AB1 /* AdhkarView.swift */,
+				9AC0DE012F00000000000AE3 /* ClipboardHistoryView.swift */,
 			);
 			path = Adhkar;
 			sourceTree = "<group>";
@@ -1086,6 +1092,8 @@
 				9AC0DE012F00000000000015 /* PrayerTimesView.swift in Sources */,
 				9AC0DE012F00000000000AB6 /* Adhkar.swift in Sources */,
 				9AC0DE012F00000000000AB4 /* AdhkarManager.swift in Sources */,
+				9AC0DE012F00000000000AE4 /* ClipboardHistoryView.swift in Sources */,
+				9AC0DE012F00000000000AE2 /* ClipboardHistoryManager.swift in Sources */,
 				9AC0DE012F00000000000AC2 /* UpdateChecker.swift in Sources */,
 				9AC0DE012F00000000000AB2 /* AdhkarView.swift in Sources */,
 				9AC0DE012F00000000000013 /* PrayerTimesManager.swift in Sources */,

@@ -288,6 +288,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         PrayerTimesManager.shared.start()
         UpdateChecker.shared.start()
+        ClipboardHistoryManager.shared.start()
 
         NotificationCenter.default.addObserver(
             self,

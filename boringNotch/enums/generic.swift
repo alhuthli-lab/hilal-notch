@@ -30,6 +30,7 @@ public enum NotchViews {
     case quranRadio
     case prayerTimes
     case adhkar
+    case clipboard
 }
 
 enum SettingsEnum {

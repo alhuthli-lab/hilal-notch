@@ -353,6 +353,8 @@ struct ContentView: View {
                         QuranRadioView()
                     case .prayerTimes:
                         PrayerTimesView()
+                    case .clipboard:
+                        ClipboardHistoryView()
                     case .adhkar:
                         AdhkarView()
                     }

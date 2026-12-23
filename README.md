@@ -15,6 +15,7 @@ Hilal Notch is a free, open-source app for macOS. It is based on [Boring Notch](
 - **Sleep timer:** stops the radio after 15, 30, 60 or 90 minutes.
 - **Prayer times:** more than 31,000 cities in a searchable list, a choice of calculation method and Asr time, a countdown to the next prayer and optional alerts. Times are calculated on your Mac, so they work offline.
 - **Adhkar:** morning, evening and after prayer, with a counter and the source of each dhikr.
+- **Clipboard history:** the last 30 texts and images you copied, one click to copy again. Off until you turn it on, kept in memory only, and items that apps mark as private, such as passwords from most password managers, are skipped.
 - **Tasbih:** a free counter with six phrases that remembers your count.
 - **Seven languages:** Arabic, English, French, Spanish, German, Turkish and Simplified Chinese.
 
